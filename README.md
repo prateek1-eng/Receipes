@@ -166,5 +166,6 @@ Some features that could be added in the future:
 Built as a learning project while learning **Django and backend web development**.
 
 ---
+{DISCLAIMER: ALL PHOTOS N DATA USED ARE FOR TESTING PORPUSE ONLY}
 
 ⭐ If you find this project useful, consider giving the repository a star!
