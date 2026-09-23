@@ -26,6 +26,8 @@ urlpatterns = [
     path('receipes/', views.receipes ,name = "receipes"),
     path('delete-receipe/<id>/', views.delete_receipe, name='delete_receipe'),
     path('update-receipe/<id>/', views.update_receipe, name='update_receipe'),
+    path('login/', views.login_page ,name = "login_page"),
+    path('register/', views.register ,name = "register"),
     ]
 
 if settings.DEBUG:
