@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,16 @@
 </head>
 
 <body>
-    
+
+    <nav class="navbar bg-body-tertiary bg-danger shadow-lg">
+        <div class="container-fluid">
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <a href="/logout/" class="btn btn-outline-success" type="submit">Logout</a>
+            </form>
+        </div>
+    </nav>
+
     <nav class="navbar navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="/">Recipe App</a>
@@ -21,4 +31,5 @@
     {% endblock %}
 
 </body>
+
 </html>

@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 from .models import *
 from django.contrib.auth.models import User
 from django.contrib import messages
-
+from django.contrib.auth import authenticate , login , logout
 
 
 def receipes(request):
@@ -60,11 +60,36 @@ def update_receipe(request, id):
 def delete_receipe(request, id):
         queryset = Receipe.objects.get(id = id)
         queryset.delete()
-        return redirect('/receipes')
+        return redirect('/receipes/')
+
 
 
 def login_page(request):
-      return render(request, 'login.html')
+    if request.method == "POST":
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        if not User.objects.filter(username=username).exists():
+            messages.error(request, "Invalid Username")
+            return redirect('/login/')
+
+        user = authenticate(username=username, password=password)
+
+        if user is None:
+            messages.error(request, 'Invalid password')
+            return redirect('/login/')
+
+        else:
+            login(request, user)
+            return redirect('/receipes/')
+
+    return render(request, 'login.html')
+
+
+def logout_page(request):
+    logout(request)
+    return  redirect('/login/')
+     
 
 def register(request):
 
