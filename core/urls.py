@@ -29,6 +29,9 @@ urlpatterns = [
     path('login/', views.login_page ,name = "login_page"),
     path('register/', views.register ,name = "register"),
     path('logout/', views.logout_page ,name = "logout_page"),
+    path('students/', views.get_students ,name = "get_students"),
+    path('see_marks/<student_id>/', views.see_marks ,name = "see_marks"),
+
     ]
 
 if settings.DEBUG:
